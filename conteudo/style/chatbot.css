@@ -1,0 +1,237 @@
+/* Botão para abrir o chatbot */
+.chatbot-toggle-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #1a237e, #42a5f5); /* Gradiente Azul Escuro para Claro */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 65px; /* Levemente maior */
+    height: 65px; /* Levemente maior */
+    font-size: 32px; /* Ícone um pouco maior */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Sombra mais pronunciada */
+    z-index: 1000;
+    transition: all 0.3s ease; /* Transição para todas as propriedades */
+}
+
+.chatbot-toggle-btn:hover {
+    transform: translateY(-3px); /* Efeito de "levitar" */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Container principal do chatbot */
+.chatbot-container {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 360px; /* Levemente mais largo */
+    height: 480px; /* Levemente mais alto */
+    background-color: #ffffff; /* Fundo branco puro para o corpo */
+    border: none; /* Sem borda, confiando na sombra */
+    border-radius: 15px; /* Bordas mais arredondadas */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Sombra suave e ampla */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Garante que o conteúdo não vaze */
+    z-index: 999;
+    font-family: 'Poppins', sans-serif; /* Fonte moderna (se carregada externamente) ou fallback */
+
+    /* Propriedades para a transição/animação de "renascer" */
+    opacity: 0;
+    transform: scale(0.85); /* Começa um pouco menor */
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transição mais suave e com curva */
+    
+    &.is-active {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: all;
+    }
+}
+
+/* Cabeçalho do chatbot */
+.chatbot-header {
+    background: linear-gradient(90deg, #1a237e, #42a5f5); /* Gradiente no cabeçalho */
+    color: white;
+    padding: 18px 20px; /* Mais padding */
+    border-top-left-radius: 15px; /* Acompanha o container */
+    border-top-right-radius: 15px; /* Acompanha o container */
+    font-size: 20px; /* Título maior */
+    font-weight: 600; /* Um pouco mais encorpado */
+    display: flex;
+    justify-content: flex-start; /* Alinha os itens à esquerda */
+    align-items: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Leve sombra no texto */
+}
+
+.chatbot-header img.robot-icon {
+    width: 40px; /* Tamanho da imagem */
+    height: 40px;
+    margin-right: 10px; /* Espaço entre a imagem e o texto */
+    border-radius: 50%; /* Se quiser a imagem redonda */
+    border: 2px solid rgba(255, 255, 255, 0.7); /* Borda branca suave */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.chatbot-header .header-content { /* Container para o nome e o botão de fechar */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-grow: 1; /* Permite que o conteúdo ocupe o espaço restante */
+}
+
+.chatbot-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px; /* Botão de fechar maior */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    margin-left: 10px; /* Espaço entre o nome e o X */
+}
+
+.chatbot-close-btn:hover {
+    transform: rotate(90deg); /* Gira no hover */
+}
+
+/* Área de mensagens */
+.chatbot-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f0f2f5; /* Fundo mais suave para as mensagens */
+    scroll-behavior: smooth;
+    border-bottom: 1px solid #e0e0e0; /* Divisor sutil */
+}
+
+/* Scrollbar estilizada para Webkit (Chrome, Safari) */
+.chatbot-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chatbot-messages::-webkit-scrollbar-track {
+    background: #f0f2f5;
+    border-radius: 10px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 10px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+}
+
+
+.message {
+    padding: 12px 18px; /* Mais padding nas mensagens */
+    border-radius: 20px; /* Bordas mais arredondadas */
+    margin-bottom: 12px; /* Mais espaço entre mensagens */
+    max-width: 85%; /* Um pouco mais larga */
+    word-wrap: break-word;
+    font-size: 15px; /* Texto um pouco maior */
+    line-height: 1.6;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08); /* Sombra sutil nas mensagens */
+}
+
+.bot-message {
+    background-color: #e3f2fd; /* Azul claro pastel */
+    color: #212121; /* Texto mais escuro para melhor contraste */
+    align-self: flex-start;
+    margin-right: auto;
+    border-bottom-left-radius: 6px; /* Ajuste para o visual do balão */
+}
+
+.user-message {
+    background-color: #bbdefb; /* Azul médio pastel */
+    color: #212121; /* Texto mais escuro */
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 6px; /* Ajuste para o visual do balão */
+}
+
+/* Área de entrada de texto */
+.chatbot-input {
+    display: flex;
+    padding: 15px 20px; /* Mais padding */
+    border-top: none; /* Sem borda, a sombra do container já basta */
+    background-color: #ffffff;
+    gap: 10px; /* Espaçamento entre input e botão */
+}
+
+.chatbot-input input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 18px; /* Mais padding */
+    border: 1px solid #e0e0e0; /* Borda suave */
+    border-radius: 25px; /* Mais arredondado */
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chatbot-input input[type="text"]:focus {
+    border-color: #42a5f5; /* Borda azul ao focar */
+    box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.2); /* Sombra de foco sutil */
+}
+
+.chatbot-input button {
+    background: linear-gradient(45deg, #4CAF50, #81C784); /* Gradiente verde no botão de enviar */
+    color: white;
+    border: none;
+    border-radius: 25px; /* Mais arredondado */
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra no botão */
+}
+
+.chatbot-input button:hover {
+    transform: translateY(-2px); /* Efeito de "levitar" */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Estilo para links dentro do chat */
+.message a {
+    color: #1a237e; /* Cor do link azul escuro */
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.message a:hover {
+    color: #0d1259;
+}
+
+/* Novo estilo para a caixa de seleção de cursos */
+.course-select-box {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f8f8f8;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px; /* Espaço acima do select */
+    appearance: none; /* Remove estilo padrão do sistema operacional */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2C146.202L146.2%2C287L5.4%2C146.202L146.2%2C5.4L287%2C146.202z%22%2F%3E%3C%2Fsvg%3E'); /* Seta customizada */
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-select-box:focus {
+    border-color: #42a5f5;
+    box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.2);
+    outline: none;
+}
